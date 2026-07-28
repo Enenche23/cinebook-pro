@@ -5,7 +5,11 @@
    All communication with Flask Backend
 ========================================== */
 
-const API_BASE = "http://127.0.0.1:5000";
+// OLD (local development)
+// const API_BASE = "http://127.0.0.1:5000";
+
+// NEW (production - use your actual Render URL)
+const API_BASE = "https://cinebook-pro.onrender.com";
 
 /* ===========================
    REQUEST HELPER
