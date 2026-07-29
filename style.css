@@ -1,15 +1,8 @@
 /* ==========================================
    CineBook Pro
    File: style.css
-   Part 1
    Description:
-   - Variables
-   - Reset
-   - Base Styles
-   - Header
-   - Hero
-   - Layout
-   - Buttons
+   Fully Responsive Styles
 ========================================== */
 
 /* ===========================
@@ -17,108 +10,76 @@
 =========================== */
 
 :root {
-
     --primary: #e50914;
     --primary-dark: #b20710;
-
     --secondary: #1f2937;
-
     --background: #0f172a;
     --surface: rgba(255, 255, 255, 0.08);
-
     --text: #ffffff;
     --text-light: #cbd5e1;
-
     --success: #22c55e;
     --warning: #f59e0b;
     --danger: #ef4444;
-
-    --border: rgba(255,255,255,.12);
-
+    --border: rgba(255, 255, 255, 0.12);
     --radius: 18px;
-
-    --shadow:
-        0 20px 45px rgba(0,0,0,.35);
-
-    --transition: .3s ease;
-
+    --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    --transition: 0.3s ease;
     --container: 1200px;
-
+    --tap-min: 44px;
 }
 
 /* ===========================
    RESET
 =========================== */
 
-* {
-
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
-
     scroll-behavior: smooth;
-
+    font-size: 16px;
 }
 
 body {
-
     font-family: "Poppins", sans-serif;
-
-    background:
-        linear-gradient(
-            135deg,
-            #020617,
-            #0f172a,
-            #111827
-        );
-
+    background: linear-gradient(135deg, #020617, #0f172a, #111827);
     color: var(--text);
-
     min-height: 100vh;
-
     line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
 
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    touch-action: manipulation;
 }
 
 /* ===========================
    GLOBAL
 =========================== */
 
-img {
-
-    display: block;
-    max-width: 100%;
-
-}
-
-a {
-
-    color: inherit;
-    text-decoration: none;
-
-}
-
-button,
-input,
-select {
-
-    font: inherit;
-
-}
-
 .container {
-
-    width: min(
-        92%,
-        var(--container)
-    );
-
+    width: min(92%, var(--container));
     margin-inline: auto;
-
 }
 
 /* ===========================
@@ -126,73 +87,47 @@ select {
 =========================== */
 
 header {
-
     position: sticky;
-
     top: 0;
-
     z-index: 999;
-
     backdrop-filter: blur(18px);
-
-    background:
-        rgba(10,10,10,.55);
-
-    border-bottom:
-        1px solid var(--border);
-
+    background: rgba(10, 10, 10, 0.55);
+    border-bottom: 1px solid var(--border);
 }
 
-/* ===========================
-   NAVIGATION
-=========================== */
-
 nav {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     padding: 18px 0;
-
+    gap: 1rem;
 }
 
 .logo {
-
-    font-size: 1.7rem;
-
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
     font-weight: 700;
-
     color: var(--primary);
-
+    white-space: nowrap;
 }
 
 nav ul {
-
     display: flex;
-
-    gap: 2rem;
-
+    gap: clamp(1rem, 3vw, 2rem);
     list-style: none;
-
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 nav a {
-
     color: var(--text-light);
-
     transition: var(--transition);
-
     font-weight: 500;
-
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    padding: 0.25rem 0;
 }
 
 nav a:hover {
-
     color: var(--primary);
-
 }
 
 /* ===========================
@@ -200,55 +135,31 @@ nav a:hover {
 =========================== */
 
 .hero {
-
-    min-height: 78vh;
-
+    min-height: clamp(50vh, 70vh, 78vh);
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     text-align: center;
-
-    background:
-
-        linear-gradient(
-            rgba(0,0,0,.72),
-            rgba(0,0,0,.72)
-        ),
-
-        url("assets/hero.jpg")
-        center center / cover no-repeat;
-
+    padding: 2rem 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)),
+        url("assets/hero.jpg") center center / cover no-repeat;
 }
 
 .hero-content {
-
     max-width: 720px;
-
+    padding: 0 1rem;
 }
 
 .hero h2 {
-
-    font-size: clamp(
-        2.3rem,
-        6vw,
-        4.2rem
-    );
-
+    font-size: clamp(1.8rem, 6vw, 4.2rem);
     margin-bottom: 1rem;
-
+    line-height: 1.2;
 }
 
 .hero p {
-
     color: var(--text-light);
-
-    font-size: 1.1rem;
-
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
     margin-bottom: 2rem;
-
 }
 
 /* ===========================
@@ -256,73 +167,36 @@ nav a:hover {
 =========================== */
 
 button {
-
     cursor: pointer;
-
     border: none;
-
     border-radius: 999px;
-
-    padding:
-
-        14px
-        32px;
-
-    transition:
-        var(--transition);
-
+    padding: 14px 32px;
+    transition: var(--transition);
     font-weight: 600;
-
+    min-height: var(--tap-min);
 }
 
 #scrollBooking,
 #calculateBtn {
-
-    background:
-
-        var(--primary);
-
+    background: var(--primary);
     color: white;
-
 }
 
 #scrollBooking:hover,
 #calculateBtn:hover {
-
-    background:
-
-        var(--primary-dark);
-
-    transform:
-        translateY(-3px);
-
-    box-shadow:
-        0 12px 30px rgba(229,9,20,.35);
-
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(229, 9, 20, 0.35);
 }
 
 #resetBtn {
-
-    background:
-
-        transparent;
-
-    color:
-
-        white;
-
-    border:
-        2px solid
-        rgba(255,255,255,.2);
-
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 #resetBtn:hover {
-
-    background:
-
-        rgba(255,255,255,.08);
-
+    background: rgba(255, 255, 255, 0.08);
 }
 
 /* ===========================
@@ -330,24 +204,13 @@ button {
 =========================== */
 
 main {
-
-    padding:
-
-        5rem 0;
-
+    padding: clamp(3rem, 5vw, 5rem) 0;
 }
 
 .layout {
-
     display: grid;
-
-    grid-template-columns:
-
-        1.2fr
-        1fr;
-
+    grid-template-columns: 1fr;
     gap: 2rem;
-
 }
 
 /* ===========================
@@ -355,51 +218,24 @@ main {
 =========================== */
 
 .card {
-
-    background:
-
-        var(--surface);
-
-    backdrop-filter:
-
-        blur(18px);
-
-    border:
-
-        1px solid
-        var(--border);
-
-    border-radius:
-
-        var(--radius);
-
-    padding:
-
-        2rem;
-
-    box-shadow:
-
-        var(--shadow);
-
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    box-shadow: var(--shadow);
+    width: 100%;
 }
 
 .card h2 {
-
     margin-bottom: 1.5rem;
-
-    color:
-
-        var(--primary);
-
+    color: var(--primary);
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
 }
 
 .card h3 {
-
-    margin:
-
-        1.5rem 0
-        1rem;
-
+    margin: 1.5rem 0 1rem;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
 }
 
 /* ===========================
@@ -407,99 +243,27 @@ main {
 =========================== */
 
 hr {
-
     border: none;
-
     height: 1px;
-
-    background:
-
-        rgba(255,255,255,.1);
-
-    margin:
-
-        2rem 0;
-
+    background: rgba(255, 255, 255, 0.1);
+    margin: 2rem 0;
 }
-
-/* ===========================
-   CUSTOM SCROLLBAR
-=========================== */
-
-::-webkit-scrollbar {
-
-    width: 10px;
-
-}
-
-::-webkit-scrollbar-thumb {
-
-    background:
-
-        var(--primary);
-
-    border-radius: 20px;
-
-}
-
-::-webkit-scrollbar-track {
-
-    background:
-
-        #111827;
-
-}
-
-/* ===========================
-   SELECTION
-=========================== */
-
-::selection {
-
-    background:
-
-        var(--primary);
-
-    color:
-
-        white;
-
-}
-
-/* ==========================================
-   CineBook Pro
-   File: style.css
-   Part 2
-   Description:
-   - Booking Form
-   - Inputs
-   - Checkboxes
-   - Extras
-   - Receipt
-========================================== */
 
 /* ===========================
    FORM GROUPS
 =========================== */
 
 .form-group {
-
     display: flex;
-
     flex-direction: column;
-
     margin-bottom: 1.4rem;
-
 }
 
 .form-group label {
-
-    margin-bottom: .5rem;
-
+    margin-bottom: 0.5rem;
     font-weight: 500;
-
     color: var(--text-light);
-
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
 }
 
 /* ===========================
@@ -507,15 +271,10 @@ hr {
 =========================== */
 
 .row {
-
     display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
+    grid-template-columns: 1fr;
     gap: 1rem;
-
     margin-bottom: 1.4rem;
-
 }
 
 /* ===========================
@@ -524,40 +283,26 @@ hr {
 
 input,
 select {
-
     width: 100%;
-
     padding: 14px 16px;
-
     border-radius: 12px;
-
     border: 1px solid var(--border);
-
-    background: rgba(255,255,255,.06);
-
+    background: rgba(255, 255, 255, 0.06);
     color: white;
-
     outline: none;
-
     transition: var(--transition);
-
+    min-height: var(--tap-min);
+    font-size: 1rem;
 }
 
 input::placeholder {
-
-    color: rgba(255,255,255,.45);
-
+    color: rgba(255, 255, 255, 0.45);
 }
 
 input:focus,
 select:focus {
-
     border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 4px
-        rgba(229,9,20,.18);
-
+    box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.18);
 }
 
 /* ===========================
@@ -565,11 +310,8 @@ select:focus {
 =========================== */
 
 option {
-
     background: #111827;
-
     color: white;
-
 }
 
 /* ===========================
@@ -577,37 +319,26 @@ option {
 =========================== */
 
 .checkboxes {
-
     display: flex;
-
-    gap: 2rem;
-
+    flex-direction: column;
+    gap: 1rem;
     margin: 1.2rem 0;
-
 }
 
 .checkboxes label {
-
     display: flex;
-
     align-items: center;
-
-    gap: .6rem;
-
+    gap: 0.6rem;
     cursor: pointer;
-
     color: var(--text-light);
-
+    min-height: var(--tap-min);
 }
 
 .checkboxes input {
-
-    width: 18px;
-
-    height: 18px;
-
+    width: 20px;
+    height: 20px;
     accent-color: var(--primary);
-
+    flex-shrink: 0;
 }
 
 /* ===========================
@@ -615,57 +346,36 @@ option {
 =========================== */
 
 .extras {
-
     display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 1rem;
-
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
     margin: 1rem 0 2rem;
-
 }
 
 .extras label {
-
     display: flex;
-
     align-items: center;
-
-    gap: .7rem;
-
-    background: rgba(255,255,255,.05);
-
+    gap: 0.7rem;
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid transparent;
-
     border-radius: 12px;
-
-    padding: 14px;
-
+    padding: 12px 14px;
     cursor: pointer;
-
     transition: var(--transition);
-
+    min-height: var(--tap-min);
 }
 
 .extras label:hover {
-
     border-color: var(--primary);
-
-    background: rgba(229,9,20,.12);
-
+    background: rgba(229, 9, 20, 0.12);
     transform: translateY(-2px);
-
 }
 
 .extras input {
-
-    width: 18px;
-
-    height: 18px;
-
+    width: 20px;
+    height: 20px;
     accent-color: var(--primary);
-
+    flex-shrink: 0;
 }
 
 /* ===========================
@@ -673,19 +383,15 @@ option {
 =========================== */
 
 .button-group {
-
     display: flex;
-
+    flex-direction: column;
     gap: 1rem;
-
     margin-top: 2rem;
-
 }
 
 .button-group button {
-
     flex: 1;
-
+    width: 100%;
 }
 
 /* ===========================
@@ -693,226 +399,109 @@ option {
 =========================== */
 
 .receipt {
-
     display: flex;
-
     flex-direction: column;
-
-    gap: .9rem;
-
+    gap: 0.9rem;
 }
 
 .receipt div {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
-    padding-bottom: .65rem;
-
-    border-bottom: 1px dashed rgba(255,255,255,.08);
-
+    padding-bottom: 0.65rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .receipt span {
-
     color: var(--text-light);
-
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
 }
 
 .receipt strong {
-
     color: white;
-
     font-weight: 600;
-
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    word-break: break-word;
+    text-align: right;
+    flex: 1;
+    min-width: 0;
 }
-
-/* ===========================
-   GRAND TOTAL
-=========================== */
 
 .grand-total {
-
     margin-top: 1rem;
-
     padding-top: 1rem;
-
-    font-size: 1.3rem;
-
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
     font-weight: 700;
-
     color: var(--primary);
-
-    border-top: 2px solid rgba(255,255,255,.1);
-
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
 }
-
-/* ===========================
-   STATUS
-=========================== */
 
 #statusOutput {
-
     font-weight: 700;
-
     color: var(--warning);
-
 }
-
-/* ===========================
-   BOOKING ID
-=========================== */
 
 #bookingId {
-
     color: var(--success);
-
     letter-spacing: 1px;
-
     font-family: monospace;
-
-    font-size: 1rem;
-
+    font-size: clamp(0.85rem, 2vw, 1rem);
 }
 
 /* ===========================
-   RECEIPT HOVER
-=========================== */
-
-.receipt div:hover {
-
-    background: rgba(255,255,255,.03);
-
-    border-radius: 8px;
-
-    transition: var(--transition);
-
-    padding-left: .5rem;
-
-    padding-right: .5rem;
-
-}
-
-/* ==========================================
-   CineBook Pro
-   File: style.css
-   Part 3
-   Description:
-   - Seat Map
-   - Footer
-   - Hover Effects
-   - Animations
-========================================== */
-
-/* ===========================
-   SEAT SECTION
+   SEAT MAP
 =========================== */
 
 .seat-grid {
-
     display: grid;
-
-    grid-template-columns: repeat(5, 70px);
-
-    justify-content: center;
-
-    gap: 16px;
-
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
     margin-top: 2rem;
-
+    max-width: 400px;
+    margin-inline: auto;
 }
-
-/* ===========================
-   SEATS
-=========================== */
 
 .seat {
-
-    width: 70px;
-
-    height: 70px;
-
+    aspect-ratio: 1;
     border: none;
-
     border-radius: 14px;
-
     background: #1f2937;
-
     color: white;
-
     font-weight: 600;
-
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
     cursor: pointer;
-
     transition: var(--transition);
-
-    box-shadow: 0 10px 20px rgba(0,0,0,.25);
-
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    min-height: var(--tap-min);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 100%;
 }
-
-/* ===========================
-   AVAILABLE
-=========================== */
 
 .seat.available:hover {
-
     background: var(--primary);
-
-    transform:
-
-        translateY(-5px)
-
-        scale(1.05);
-
+    transform: translateY(-5px) scale(1.05);
 }
-
-/* ===========================
-   SELECTED
-=========================== */
 
 .seat.selected {
-
     background: var(--success);
-
     color: white;
-
     transform: scale(1.08);
-
-    box-shadow:
-
-        0 0 20px
-
-        rgba(34,197,94,.45);
-
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.45);
 }
-
-/* ===========================
-   RESERVED
-=========================== */
 
 .seat.reserved {
-
     background: #475569;
-
-    opacity: .45;
-
+    opacity: 0.45;
     cursor: not-allowed;
-
 }
 
-/* ===========================
-   VIP SEATS
-=========================== */
-
 .seat.vip {
-
-    border:
-
-        2px solid gold;
-
+    border: 2px solid gold;
 }
 
 /* ===========================
@@ -920,55 +509,37 @@ option {
 =========================== */
 
 .legend {
-
     display: flex;
-
     justify-content: center;
-
-    gap: 2rem;
-
+    gap: clamp(1rem, 3vw, 2rem);
     margin-top: 2rem;
-
     flex-wrap: wrap;
-
 }
 
 .legend-item {
-
     display: flex;
-
     align-items: center;
-
-    gap: .6rem;
-
+    gap: 0.6rem;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
 }
 
 .legend-box {
-
     width: 20px;
-
     height: 20px;
-
     border-radius: 5px;
-
+    flex-shrink: 0;
 }
 
 .legend-available {
-
     background: #1f2937;
-
 }
 
 .legend-selected {
-
     background: var(--success);
-
 }
 
 .legend-reserved {
-
     background: #64748b;
-
 }
 
 /* ===========================
@@ -976,119 +547,42 @@ option {
 =========================== */
 
 .card {
-
-    animation:
-
-        fadeUp
-
-        .8s ease;
-
+    animation: fadeUp 0.8s ease;
 }
-
-/* ===========================
-   BUTTON ANIMATION
-=========================== */
 
 button:active {
-
-    transform:
-
-        scale(.97);
-
+    transform: scale(0.97);
 }
-
-/* ===========================
-   INPUT ANIMATION
-=========================== */
 
 input,
-
 select {
-
-    transition:
-
-        all
-
-        .25s ease;
-
+    transition: all 0.25s ease;
 }
-
-/* ===========================
-   RECEIPT TOTAL
-=========================== */
 
 #totalOutput {
-
-    font-size: 2rem;
-
+    font-size: clamp(1.5rem, 4vw, 2rem);
     color: var(--success);
-
 }
-
-/* ===========================
-   HERO BUTTON
-=========================== */
 
 .hero button {
-
-    animation:
-
-        pulse
-
-        2.5s infinite;
-
+    animation: pulse 2.5s infinite;
 }
 
-/* ===========================
-   LOGO
-=========================== */
-
 .logo {
-
-    transition:
-
-        var(--transition);
-
+    transition: var(--transition);
 }
 
 .logo:hover {
-
-    transform:
-
-        rotate(-2deg)
-
-        scale(1.04);
-
+    transform: rotate(-2deg) scale(1.04);
 }
-
-/* ===========================
-   CARD HOVER
-=========================== */
 
 .card:hover {
-
-    transform:
-
-        translateY(-6px);
-
-    transition:
-
-        var(--transition);
-
+    transform: translateY(-6px);
+    transition: var(--transition);
 }
 
-/* ===========================
-   FADE IN
-=========================== */
-
 .fade-in {
-
-    animation:
-
-        fadeIn
-
-        .7s ease;
-
+    animation: fadeIn 0.7s ease;
 }
 
 /* ===========================
@@ -1096,21 +590,12 @@ select {
 =========================== */
 
 footer {
-
     margin-top: 4rem;
-
-    padding: 2rem;
-
+    padding: 2rem 1rem;
     text-align: center;
-
     color: var(--text-light);
-
-    border-top:
-
-        1px solid
-
-        rgba(255,255,255,.08);
-
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
 }
 
 /* ===========================
@@ -1118,404 +603,35 @@ footer {
 =========================== */
 
 @keyframes fadeUp {
-
     from {
-
         opacity: 0;
-
-        transform:
-
-            translateY(35px);
-
+        transform: translateY(35px);
     }
-
     to {
-
         opacity: 1;
-
-        transform:
-
-            translateY(0);
-
+        transform: translateY(0);
     }
-
 }
 
 @keyframes fadeIn {
-
     from {
-
         opacity: 0;
-
     }
-
     to {
-
         opacity: 1;
-
     }
-
 }
 
 @keyframes pulse {
-
     0% {
-
-        transform:
-
-            scale(1);
-
+        transform: scale(1);
     }
-
     50% {
-
-        transform:
-
-            scale(1.05);
-
+        transform: scale(1.05);
     }
-
     100% {
-
-        transform:
-
-            scale(1);
-
+        transform: scale(1);
     }
-
-}
-
-/* ==========================================
-   CineBook Pro
-   File: style.css
-   Part 4
-   Description:
-   - Responsive Design
-   - Print Styles
-   - Utilities
-   - Accessibility
-========================================== */
-
-/* ===========================
-   LARGE SCREENS
-=========================== */
-
-@media (min-width: 1400px) {
-
-    .container {
-
-        max-width: 1400px;
-
-    }
-
-    .hero h2 {
-
-        font-size: 4.8rem;
-
-    }
-
-}
-
-/* ===========================
-   TABLET
-=========================== */
-
-@media (max-width: 992px) {
-
-    .layout {
-
-        grid-template-columns: 1fr;
-
-    }
-
-    nav {
-
-        flex-direction: column;
-
-        gap: 1rem;
-
-    }
-
-    nav ul {
-
-        flex-wrap: wrap;
-
-        justify-content: center;
-
-        gap: 1rem;
-
-    }
-
-    .hero {
-
-        min-height: 60vh;
-
-    }
-
-    .hero h2 {
-
-        font-size: 3rem;
-
-    }
-
-    .seat-grid {
-
-        grid-template-columns: repeat(5, 60px);
-
-    }
-
-    .seat {
-
-        width: 60px;
-
-        height: 60px;
-
-    }
-
-}
-
-/* ===========================
-   MOBILE
-=========================== */
-
-@media (max-width: 768px) {
-
-    body {
-
-        font-size: .95rem;
-
-    }
-
-    .hero {
-
-        min-height: 55vh;
-
-        padding: 2rem 0;
-
-    }
-
-    .hero h2 {
-
-        font-size: 2.2rem;
-
-    }
-
-    .hero p {
-
-        font-size: 1rem;
-
-    }
-
-    .row {
-
-        grid-template-columns: 1fr;
-
-    }
-
-    .extras {
-
-        grid-template-columns: 1fr;
-
-    }
-
-    .checkboxes {
-
-        flex-direction: column;
-
-        gap: 1rem;
-
-    }
-
-    .button-group {
-
-        flex-direction: column;
-
-    }
-
-    .seat-grid {
-
-        grid-template-columns: repeat(5, 50px);
-
-        gap: 10px;
-
-    }
-
-    .seat {
-
-        width: 50px;
-
-        height: 50px;
-
-        font-size: .8rem;
-
-    }
-
-    .receipt div {
-
-        font-size: .9rem;
-
-    }
-
-}
-
-/* ===========================
-   SMALL MOBILE
-=========================== */
-
-@media (max-width: 480px) {
-
-    .container {
-
-        width: 95%;
-
-    }
-
-    .card {
-
-        padding: 1.25rem;
-
-    }
-
-    .hero h2 {
-
-        font-size: 1.8rem;
-
-    }
-
-    .logo {
-
-        font-size: 1.3rem;
-
-    }
-
-    nav ul {
-
-        flex-direction: column;
-
-        align-items: center;
-
-    }
-
-    .seat-grid {
-
-        grid-template-columns: repeat(4, 50px);
-
-    }
-
-}
-
-/* ===========================
-   PRINT STYLES
-=========================== */
-
-@media print {
-
-    body {
-
-        background: white;
-
-        color: black;
-
-    }
-
-    header,
-    footer,
-    .hero,
-    .seat-grid,
-    #calculateBtn,
-    #resetBtn {
-
-        display: none;
-
-    }
-
-    .layout {
-
-        display: block;
-
-    }
-
-    .card {
-
-        box-shadow: none;
-
-        border: 1px solid #ddd;
-
-        background: white;
-
-        color: black;
-
-    }
-
-    .receipt strong,
-    .receipt span {
-
-        color: black;
-
-    }
-
-}
-
-/* ===========================
-   UTILITIES
-=========================== */
-
-.text-center {
-
-    text-align: center;
-
-}
-
-.mt-1 {
-
-    margin-top: 1rem;
-
-}
-
-.mt-2 {
-
-    margin-top: 2rem;
-
-}
-
-.mt-3 {
-
-    margin-top: 3rem;
-
-}
-
-.mb-1 {
-
-    margin-bottom: 1rem;
-
-}
-
-.mb-2 {
-
-    margin-bottom: 2rem;
-
-}
-
-.hidden {
-
-    display: none !important;
-
-}
-
-.flex {
-
-    display: flex;
-
-}
-
-.flex-center {
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
 }
 
 /* ===========================
@@ -1524,37 +640,260 @@ footer {
 
 button:focus,
 input:focus,
-select:focus {
-
-    outline: 3px solid rgba(229,9,20,.35);
-
+select:focus,
+.seat:focus {
+    outline: 3px solid rgba(229, 9, 20, 0.35);
     outline-offset: 2px;
-
 }
 
-button:disabled {
-
+button:disabled,
+.seat.reserved {
     cursor: not-allowed;
-
-    opacity: .55;
-
+    opacity: 0.55;
 }
 
 /* ===========================
-   SMOOTH TRANSITIONS
+   SCROLLBAR
 =========================== */
 
-button,
-.card,
-.seat,
-input,
-select,
-label {
+::-webkit-scrollbar {
+    width: 8px;
+}
 
-    transition: all .3s ease;
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 20px;
+}
 
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* ==========================================
+   RESPONSIVE BREAKPOINTS
+========================================== */
+
+/* ---------------------------
+   Small Phones (375px+)
+--------------------------- */
+
+@media (min-width: 375px) {
+    .extras {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .checkboxes {
+        flex-direction: row;
+        gap: 2rem;
+    }
+}
+
+/* ---------------------------
+   Large Phones (480px+)
+--------------------------- */
+
+@media (min-width: 480px) {
+    .button-group {
+        flex-direction: row;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(5, 60px);
+        gap: 14px;
+    }
+
+    .seat {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ---------------------------
+   Tablets (768px+)
+--------------------------- */
+
+@media (min-width: 768px) {
+    .layout {
+        grid-template-columns: 1.2fr 1fr;
+    }
+
+    .row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    nav {
+        flex-direction: row;
+    }
+
+    .hero {
+        min-height: 65vh;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(5, 65px);
+        gap: 16px;
+    }
+
+    .seat {
+        width: 65px;
+        height: 65px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ---------------------------
+   Desktop (992px+)
+--------------------------- */
+
+@media (min-width: 992px) {
+    .container {
+        width: min(90%, var(--container));
+    }
+
+    .hero {
+        min-height: 78vh;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(5, 70px);
+    }
+
+    .seat {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* ---------------------------
+   Large Desktop (1400px+)
+--------------------------- */
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+
+    .hero h2 {
+        font-size: 4.8rem;
+    }
 }
 
 /* ===========================
-   END OF FILE
+   VERY SMALL PHONES (< 360px)
 =========================== */
+
+@media (max-width: 359px) {
+    .seat-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .extras {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .receipt strong {
+        text-align: left;
+    }
+}
+
+/* ===========================
+   PRINT STYLES
+=========================== */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    header,
+    footer,
+    .hero,
+    .seat-grid,
+    #calculateBtn,
+    #resetBtn {
+        display: none;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        background: white;
+        color: black;
+    }
+
+    .receipt strong,
+    .receipt span {
+        color: black;
+    }
+}
+
+/* ===========================
+   UTILITIES
+=========================== */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 {
+    margin-top: 1rem;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.mt-3 {
+    margin-top: 3rem;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
